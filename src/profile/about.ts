@@ -33,9 +33,9 @@ export const aboutStory: {
       id: 'shipped',
       title: 'What I have shipped',
       body: [
-        'At JobBox AI I build responsive frontend experiences for an AI-native recruitment platform: landing pages, product UI, and recruiter and candidate workflows in Vue.js and Tailwind CSS. At PeerPay Network I design digital credit products in Figma.',
-        'I was frontend developer at IvoryLearn (Oct 2025 – Mar 2026) and frontend intern at Boltcliq in 2024.',
-        'Featured projects on this site and my resume include BeautiGo, Luvie, and CRRNetwork, plus additional product work such as veenna.',
+        'At JobBox AI I developed responsive interfaces for an AI-powered recruitment platform, including recruiter and candidate dashboards, REST API integrations, and the frontend of Veenna, its AI-workers workspace. At PeerPay Network I designed fintech products including credit and blockchain dashboards, mobile app interfaces, and product landing pages.',
+        'I was frontend engineer at JobBox AI (Mar – Oct 2026), UI/UX product designer at PeerPay Network (Apr 2025 – Nov 2026), frontend developer at IvoryLearn (Oct 2025 – Mar 2026), and frontend intern at Boltcliq (2024).',
+        'Featured projects on this site and my resume include BeautiGo and Luvie, plus additional product work such as Veenna.',
       ],
     },
     {
@@ -58,7 +58,7 @@ export const aboutStory: {
       id: 'now',
       title: 'What I am building now',
       body: [
-        'Product design and frontend engineering for teams that need both. Live work is at JobBox AI and PeerPay Network.',
+        'Product design and frontend engineering for teams that need both. My latest roles were at JobBox AI and PeerPay Network.',
         'I am available for frontend development and product design work when the product is a fit.',
       ],
     },

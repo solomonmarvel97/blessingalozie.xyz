@@ -5,10 +5,10 @@ export const positioning = {
   title: identity.jobTitle,
   headline: identity.tagline,
   subhead:
-    'Currently shipping at JobBox AI and PeerPay Network. Previously IvoryLearn and Boltcliq.',
+    'Previously JobBox AI and PeerPay Network. Also IvoryLearn and Boltcliq.',
   contrarian:
     'Most products do not fail because of missing features. They fail because the interface is hard to trust, hard to use, or never gets built.',
-  availabilityTitle: 'Open for frontend development and product design work',
+  availabilityTitle: 'Available for frontend development and product design work',
   availabilitySubtitle:
     'Figma to Vue.js. Limited capacity.',
   availabilityCta: 'Start a project',
@@ -22,7 +22,7 @@ export const positioning = {
   salesOutcome:
     'The outcome I sell is a product experience in production: designed in Figma, built in Vue.js, responsive, accessible, and fast enough to keep. That is how I work on learning platforms, credit products, and booking flows.',
   salesAuthority:
-    'I am a frontend developer and product designer. I am frontend engineer at JobBox AI and UI/UX product designer at PeerPay Network, and I have shipped featured project work including BeautiGo, Luvie, and CRRNetwork.',
+    'I am a frontend developer and product designer. My experience includes frontend engineering at JobBox AI and product design at PeerPay Network, alongside work at IvoryLearn and Boltcliq and projects including BeautiGo, Luvie, and Veenna.',
   salesCta: 'If you need the interface designed and shipped, start a project.',
   ctaKicker: 'Ready when the work is real',
   ctaHeadline: 'Design it. Build it. Ship it.',
@@ -58,7 +58,7 @@ export const faqs = [
   {
     question: 'What kind of products do you work on?',
     answer:
-      'Learning platforms, fintech credit products, recruitment workspaces, and marketing sites that have to convert. Recent work includes JobBox AI, PeerPay Network, BeautiGo, Luvie, and CRRNetwork.',
+      'Learning platforms, fintech products, recruitment workspaces, and marketing sites that have to convert. Work includes JobBox AI, PeerPay Network, BeautiGo, Luvie, and Veenna.',
   },
   {
     question: 'Can you work from an existing Figma file or codebase?',

@@ -40,11 +40,13 @@ export function personSchema() {
         '@type': 'Occupation',
         name: 'Frontend Engineer',
         occupationLocation: { '@type': 'Organization', name: 'JobBox AI', url: 'https://getjobbox.com' },
+        description: 'Mar 2026 – Oct 2026',
       },
       {
         '@type': 'Occupation',
         name: 'UI/UX Product Designer',
         occupationLocation: { '@type': 'Organization', name: 'PeerPay Network', url: 'https://peerpaynetwork.com' },
+        description: 'Apr 2025 – Nov 2026',
       },
     ],
     alumniOf: {

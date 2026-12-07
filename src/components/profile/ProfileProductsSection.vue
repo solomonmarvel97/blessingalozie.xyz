@@ -132,24 +132,25 @@ watch(openProduct, async (item) => {
       <li
         v-else
         data-writing-row
+        class="h-full"
       >
-        <button
-          type="button"
-          class="group block w-full cursor-zoom-in text-left touch-manipulation"
-          :aria-label="`Open ${row.item.title}`"
-          @click="open(row.item)"
-          @mouseenter="row.item.video ? playHover($event) : undefined"
-          @mouseleave="row.item.video ? stopHover($event) : undefined"
-          @focus="row.item.video ? playHover($event) : undefined"
-          @blur="row.item.video ? stopHover($event) : undefined"
+        <article
+          class="flex h-full flex-col overflow-hidden rounded-2xl border transition-colors duration-200"
+          :class="isDark ? 'border-[#292925] bg-[#171715] hover:border-[#3a3a35]' : 'border-[#e5e2db] bg-white hover:border-[#cfcbc2]'"
         >
-          <div
-            class="overflow-hidden rounded-lg bg-white ring-1 shadow-[0_24px_60px_-32px_rgba(0,0,0,0.45)] transition-[transform,box-shadow] duration-500 ease-out group-hover:-translate-y-1 group-hover:shadow-[0_28px_70px_-28px_rgba(0,0,0,0.5)] motion-reduce:transition-none motion-reduce:group-hover:translate-y-0"
-            :class="isDark ? 'ring-white/10' : 'ring-black/[0.08]'"
+          <button
+            type="button"
+            class="group block w-full cursor-zoom-in overflow-hidden bg-white text-left touch-manipulation"
+            :aria-label="`View details for ${row.item.title}`"
+            @click="open(row.item)"
+            @mouseenter="row.item.video ? playHover($event) : undefined"
+            @mouseleave="row.item.video ? stopHover($event) : undefined"
+            @focus="row.item.video ? playHover($event) : undefined"
+            @blur="row.item.video ? stopHover($event) : undefined"
           >
             <video
               v-if="row.item.video"
-              class="block h-auto w-full origin-top transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              class="block aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               :poster="row.item.image"
               :aria-label="row.item.imageAlt || row.item.title"
               muted
@@ -163,15 +164,15 @@ watch(openProduct, async (item) => {
               v-else
               :src="row.item.image!"
               :alt="row.item.imageAlt || row.item.title"
-              class="block h-auto w-full origin-top transition-transform duration-700 ease-out group-hover:scale-[1.02] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+              class="block aspect-video w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.025] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
               loading="lazy"
               decoding="async"
             />
-          </div>
-          <div class="mt-3 flex items-start justify-between gap-4">
-            <div class="min-w-0">
-              <p class="m-0 flex items-center gap-1.5 text-[13px] font-medium" :class="isDark ? 'text-[#d8d5ce]' : 'text-[#1a1a1a]'">
-                <span>{{ row.item.title }}</span>
+          </button>
+          <div class="flex flex-1 flex-col px-4 pb-4 pt-4 sm:px-5">
+            <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+              <p class="m-0 flex min-w-0 items-center gap-1.5 text-[14px] font-semibold leading-snug" :class="isDark ? 'text-[#e4e1d9]' : 'text-[#1a1a1a]'">
+                <span class="truncate">{{ row.item.title }}</span>
                 <span
                   v-if="row.item.isNew"
                   class="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#e57d9b] px-1.5 py-0.5 text-[9px] leading-none text-[#e57d9b]"
@@ -180,11 +181,33 @@ watch(openProduct, async (item) => {
                   New
                 </span>
               </p>
-              <p class="mt-0.5 mb-0 text-[12px] leading-snug" :class="isDark ? 'text-[#555]' : 'text-[#888]'">{{ row.item.pitch }}</p>
+              <span
+                class="inline-flex shrink-0 rounded-full px-2 py-1 text-[10px] font-medium leading-none tabular-nums"
+                :class="isDark ? 'bg-white/[0.06] text-[#aaa9a2]' : 'bg-black/[0.045] text-[#666660]'"
+              >{{ cardMetaLabel(row.item) }}</span>
             </div>
-            <span class="max-w-[8rem] shrink-0 pt-0.5 text-right text-[11px] leading-snug sm:text-[12px]" :class="isDark ? 'text-[#444]' : 'text-[#aaa]'">{{ cardMetaLabel(row.item) }}</span>
+            <p
+              class="mb-4 mt-2 min-h-[3.5rem] line-clamp-3 text-[12px] leading-relaxed"
+              :class="isDark ? 'text-[#a09f98]' : 'text-[#666660]'"
+            >{{ row.item.pitch }}</p>
+            <div class="mt-auto flex items-center gap-2 border-t pt-3" :class="isDark ? 'border-[#292925]' : 'border-[#eeece7]'">
+              <button
+                type="button"
+                class="inline-flex min-h-9 items-center justify-center rounded-lg border px-3 text-[11px] font-medium transition-colors"
+                :class="isDark ? 'border-[#3a3a35] text-[#d8d5ce] hover:bg-white/[0.06]' : 'border-[#d8d5ce] text-[#333] hover:bg-black/[0.035]'"
+                @click="open(row.item)"
+              >View details</button>
+              <a
+                v-if="row.item.url"
+                :href="row.item.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg px-3 text-[11px] font-medium transition-colors"
+                :class="isDark ? 'bg-[#e8e5de] text-[#171715] hover:bg-white' : 'bg-[#1a1a1a] text-white hover:bg-[#333]'"
+              >{{ row.item.urlLabel || 'Visit site' }}<PhArrowSquareOut :size="13" weight="bold" aria-hidden="true" /></a>
+            </div>
           </div>
-        </button>
+        </article>
       </li>
       </template>
     </ul>
@@ -198,18 +221,19 @@ watch(openProduct, async (item) => {
         v-for="item in listedProducts"
         :key="item.title"
         data-writing-row
-        class="border-b last:border-0"
-        :class="isDark ? 'border-[#1e1e1c]' : 'border-[#e8e5de]'"
+        class="group border-b last:border-0"
+        :class="isDark ? 'border-[#242421]' : 'border-[#e8e5de]'"
       >
         <button
           type="button"
-          class="flex w-full items-start gap-3 py-[9px] text-left touch-manipulation"
+          class="flex w-full items-start gap-3 rounded-lg px-2.5 py-3 text-left transition-colors duration-200 touch-manipulation sm:gap-5"
+          :class="isDark ? 'hover:bg-white/[0.035] focus-visible:bg-white/[0.035]' : 'hover:bg-black/[0.025] focus-visible:bg-black/[0.025]'"
           @click="open(item)"
         >
-          <span class="w-[7.25rem] shrink-0 pt-0.5 text-[11px] leading-snug sm:w-[8rem] sm:text-[12px]" :class="isDark ? 'text-[#444]' : 'text-[#aaa]'">{{ item.year }}</span>
+          <span class="w-[7.25rem] shrink-0 pt-0.5 text-[11px] font-medium leading-snug tabular-nums sm:w-[9.25rem] sm:text-[12px]" :class="isDark ? 'text-[#85847e]' : 'text-[#77766f]'">{{ item.year }}</span>
           <span class="min-w-0 flex-1">
             <span class="flex min-w-0 items-center gap-1.5">
-              <span class="truncate text-[13px] font-medium" :class="isDark ? 'text-[#d8d5ce]' : 'text-[#1a1a1a]'">{{ item.title }}</span>
+              <span class="truncate text-[13px] font-semibold" :class="isDark ? 'text-[#e4e1d9]' : 'text-[#1a1a1a]'">{{ item.title }}</span>
               <span
                 v-if="item.isNew"
                 class="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#e57d9b] px-1.5 py-0.5 text-[9px] leading-none text-[#e57d9b]"
@@ -218,7 +242,7 @@ watch(openProduct, async (item) => {
                 New
               </span>
             </span>
-            <span class="mt-0.5 block text-[12px] leading-snug" :class="isDark ? 'text-[#555]' : 'text-[#888]'">{{ item.pitch }}</span>
+            <span class="mt-1 block text-[12px] leading-relaxed" :class="isDark ? 'text-[#999892]' : 'text-[#666660]'">{{ item.pitch }}</span>
           </span>
         </button>
       </li>

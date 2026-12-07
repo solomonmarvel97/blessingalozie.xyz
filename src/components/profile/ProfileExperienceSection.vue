@@ -59,31 +59,28 @@ function onLeave(company: string) {
       >
         <button
           type="button"
-          class="flex w-full min-h-11 items-start justify-between gap-3 px-3.5 py-3 text-left touch-manipulation"
+          class="grid w-full min-h-11 grid-cols-[7.25rem_minmax(0,1fr)_auto] items-start gap-x-3 px-3.5 py-3 text-left touch-manipulation sm:grid-cols-[9.25rem_minmax(0,1fr)_auto] sm:gap-x-5"
           :aria-expanded="isOpen(group.company)"
           :aria-controls="`experience-${group.company.replace(/\W+/g, '-').toLowerCase()}`"
           @click="toggle(group.company)"
         >
+          <span
+            class="pt-0.5 text-[11px] font-medium leading-snug tabular-nums sm:text-[12px]"
+            :class="isDark ? 'text-[#85847e]' : 'text-[#77766f]'"
+          >{{ group.roles[0]?.period }}</span>
           <span class="min-w-0">
             <span
-              class="block text-[13px] font-medium leading-snug"
-              :class="isDark ? 'text-[#d8d5ce]' : 'text-[#1a1a1a]'"
+              class="block text-[13px] font-semibold leading-snug"
+              :class="isDark ? 'text-[#e4e1d9]' : 'text-[#1a1a1a]'"
               itemprop="name"
             >{{ group.company }}</span>
-            <span
-              v-if="group.detail"
-              class="mt-0.5 block text-[11px] leading-snug"
-              :class="isDark ? 'text-[#5c5c58]' : 'text-[#9a9a94]'"
-            >{{ group.detail }}</span>
-            <span
-              v-if="!isOpen(group.company)"
-              class="mt-1 block text-[11px] leading-snug"
-              :class="isDark ? 'text-[#555]' : 'text-[#888]'"
-            >{{ group.roles[0]?.role }}{{ group.roles.length > 1 ? ` · +${group.roles.length - 1}` : '' }}</span>
+            <span itemprop="jobTitle" class="mt-1 block text-[12px] leading-snug" :class="isDark ? 'text-[#999892]' : 'text-[#666660]'">
+              {{ group.roles[0]?.role }}<template v-if="group.detail"> · {{ group.detail }}</template>{{ group.roles.length > 1 ? ` · +${group.roles.length - 1}` : '' }}
+            </span>
           </span>
           <span
-            class="mt-0.5 shrink-0 text-[11px] tabular-nums"
-            :class="isDark ? 'text-[#555]' : 'text-[#aaa]'"
+            class="mt-0.5 shrink-0 text-[13px]"
+            :class="isDark ? 'text-[#777670]' : 'text-[#888780]'"
             aria-hidden="true"
           >{{ isOpen(group.company) ? '−' : '+' }}</span>
         </button>
@@ -102,27 +99,6 @@ function onLeave(company: string) {
                 class="mb-2 text-[12px] leading-[1.55]"
                 :class="isDark ? 'text-[#888]' : 'text-[#666]'"
               >{{ group.summary }}</p>
-              <ul
-                class="list-none p-0 m-0 pb-1"
-                :aria-label="`Roles at ${group.company}`"
-              >
-                <li
-                  v-for="item in group.roles"
-                  :key="item.role"
-                  class="flex items-baseline justify-between gap-3 py-1.5"
-                >
-                  <span
-                    class="min-w-0 text-[12px] leading-snug"
-                    :class="isDark ? 'text-[#aaa]' : 'text-[#555]'"
-                    itemprop="jobTitle"
-                  >{{ item.role }}</span>
-                  <span
-                    v-if="item.period"
-                    class="shrink-0 text-[11px] tabular-nums"
-                    :class="isDark ? 'text-[#444]' : 'text-[#aaa]'"
-                  >{{ item.period }}</span>
-                </li>
-              </ul>
               <div class="mb-3 flex flex-wrap items-center gap-3">
                 <RouterLink
                   v-if="group.page"

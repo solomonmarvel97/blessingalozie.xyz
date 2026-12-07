@@ -25,7 +25,7 @@ export const businessOfferings = [
   {
     title: 'Frontend engineering',
     description:
-      'I build responsive, accessible Vue.js interfaces with Tailwind CSS, reusable components, and the performance bar a real product needs.',
+      'I build responsive, accessible Vue.js and TypeScript interfaces with Tailwind CSS, reusable components, REST API integration, and the performance bar a real product needs.',
   },
   {
     title: 'Design to code',
@@ -49,8 +49,9 @@ export const achievements = [
 
 export const skills = [
   { group: 'Design', tags: ['Figma', 'Wireframing', 'Prototyping', 'User Flows', 'Design Systems'] },
-  { group: 'Frontend', tags: ['Vue.js', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS'] },
-  { group: 'Product', tags: ['Responsive Design', 'SEO', 'Accessibility', 'Performance Optimization'] },
+  { group: 'Frontend', tags: ['Vue.js', 'TypeScript', 'JavaScript (ES6+)', 'HTML5', 'CSS3', 'Tailwind CSS'] },
+  { group: 'Engineering', tags: ['Pinia', 'REST APIs', 'JSON', 'Responsive Design', 'Cross-browser Compatibility'] },
+  { group: 'Product', tags: ['Figma', 'SEO', 'Accessibility', 'Performance Optimization'] },
   { group: 'Tools', tags: ['Git', 'GitHub'] },
 ] as const
 
@@ -86,33 +87,32 @@ export type Product = {
 export const products: Product[] = [
   {
     title: 'JobBox',
-    year: 'Mar 2026 – Present',
+    year: 'Mar 2026 – Oct 2026',
     url: 'https://getjobbox.com',
     urlLabel: 'Visit JobBox',
     image: '/profile/portfolio/jobbox.jpg',
     video: '/profile/portfolio/jobbox.mp4',
     imageAlt: 'JobBox homepage with the headline Save 15+ hours weekly, Recruit Faster with AI.',
     imageHost: 'getjobbox.com',
-    pitch: 'Frontend development for an AI-native recruitment platform: marketing site, candidate workspace, and recruiter dashboards.',
+    pitch: 'Frontend development for an AI-powered recruitment platform: landing pages, recruiter and candidate dashboards, and REST API integrations.',
     detail: [
-      'As frontend developer at JobBox AI I build responsive product interfaces and landing pages in Vue.js, JavaScript (ES6+), and Tailwind CSS.',
-      'I implement recruiter- and candidate-facing features, including dashboards and recruitment workflows, and build reusable UI components that keep the component library consistent across the platform.',
-      'I work with product designers and backend engineers to ship accessible, performant features that match the intended design.',
+      'As frontend engineer at JobBox AI, I developed responsive product interfaces and landing pages for an AI-powered recruitment platform using Vue.js, JavaScript (ES6+), and Tailwind CSS.',
+      'I built recruiter- and candidate-facing dashboards and recruitment workflows, the frontend of Veenna (JobBox’s AI-workers workspace), and integrated REST APIs to manage application data.',
+      'I built reusable UI components and collaborated with product designers and backend engineers on accessible, performant features.',
     ],
   },
   {
     title: 'veenna',
-    year: 'Mar 2026 – Present',
+    year: 'Mar 2026 – Oct 2026',
     url: 'https://veenna.getjobbox.com',
     urlLabel: 'Visit veenna',
     image: '/profile/portfolio/veenna.jpg',
     video: '/profile/portfolio/veenna.mp4',
     imageAlt: 'veenna home dashboard greeting Blessing, with Marv Magic, a 14-day streak, and sidebar navigation.',
     imageHost: 'veenna.getjobbox.com',
-    pitch: 'A product of JobBox AI: voice-first workspace for capture, tasks, and follow-through.',
+    pitch: 'A product of JobBox AI: an AI-workers workspace product.',
     detail: [
-      'veenna is a voice-first productivity product built by JobBox AI. I designed and developed the product UI in Figma and Vue.js so capture, tasks, and follow-through feel like one experience.',
-      'The frontend had to hold up on web and feel calm enough for daily use: navigation, workspace screens, and the path from a spoken intent to something you can act on.',
+      'Veenna is JobBox AI’s AI-workers workspace product. I worked on its frontend as part of my role at JobBox AI.',
     ],
   },
   {
@@ -132,16 +132,16 @@ export const products: Product[] = [
   },
   {
     title: 'Luvie',
-    year: '2026',
+    year: '2025',
     url: 'https://luvie.io',
     urlLabel: 'Visit Luvie',
     image: '/profile/portfolio/luvie.jpg',
     video: '/profile/portfolio/luvie.mp4',
     imageAlt: 'Luvie homepage with the headline The Connected Hair Ecosystem for Afro-Textured Hair.',
     imageHost: 'luvie.io',
-    pitch: 'Full-stack development for responsive booking on a beauty services marketplace.',
+    pitch: 'Frontend development for responsive booking on a beauty services marketplace, with backend collaboration.',
     detail: [
-      'I built Luvie end-to-end as a full-stack developer: the responsive booking flows, the product interface, and the backend behind it.',
+      'I worked as the frontend developer for Luvie, building the product interface and responsive booking flows. I collaborated with another full-stack developer on the backend.',
       'Customers can find a stylist and complete a booking on the devices they already use.',
     ],
   },
@@ -158,18 +158,6 @@ export const products: Product[] = [
     detail: [
       'I built responsive web pages using HTML, CSS and JavaScript.',
       'I optimised UI components for mobile responsiveness and cross-browser compatibility, and debugged and improved frontend performance alongside senior developers.',
-    ],
-  },
-  {
-    title: 'PeerPay Network',
-    year: 'Apr 2025 – Present',
-    url: 'https://peerpaynetwork.com',
-    urlLabel: 'Visit PeerPay Network',
-    imageHost: 'peerpaynetwork.com',
-    pitch: 'UI/UX product design for digital credit products.',
-    detail: [
-      'I design responsive web and mobile experiences for digital credit products: user flows, wireframes, prototypes, and high-fidelity interfaces in Figma.',
-      'I collaborate with developers and product managers on onboarding, usability, and consistent design patterns across fintech products.',
     ],
   },
   {
@@ -191,20 +179,6 @@ export const products: Product[] = [
         src: '/profile/portfolio/beautigo-feed.jpg',
         alt: 'BeautiGo featured looks feed showing makeup artist portfolios with the headline Fall in love with a look, meet the artist behind it.',
       },
-    ],
-  },
-  {
-    title: 'CRRNetwork',
-    year: '2025',
-    url: 'https://www.crrnetwork.org',
-    urlLabel: 'Visit CRRNetwork',
-    image: '/profile/portfolio/crrnetwork.jpg',
-    imageAlt: 'CRRNetwork homepage with the headline Empowering families to break the cycle of poverty, and a Make an Impact Today button.',
-    imageHost: 'crrnetwork.org',
-    pitch: 'Vue.js & Tailwind CSS: SEO-optimized responsive landing page.',
-    detail: [
-      'I designed and developed an SEO-optimized responsive landing page for CRRNetwork in Vue.js and Tailwind CSS.',
-      'SEO and performance were part of the product, not an afterthought.',
     ],
   },
 ]
@@ -239,11 +213,11 @@ export const companies: CompanyIndustryGroup[] = [
       {
         title: 'JobBox AI',
         role: 'Frontend Engineer',
-        affiliation: 'AI-native recruitment platform',
+        affiliation: 'AI-powered recruitment platform',
         year: '2026',
-        status: 'Mar 2026 – Present',
+        status: 'Mar 2026 – Oct 2026',
         url: 'https://getjobbox.com',
-        roles: [{ role: 'Frontend Engineer', period: 'Mar 2026 – Present' }],
+        roles: [{ role: 'Frontend Engineer', period: 'Mar 2026 – Oct 2026' }],
       },
     ],
   },
@@ -269,9 +243,9 @@ export const companies: CompanyIndustryGroup[] = [
         role: 'UI/UX Product Designer',
         affiliation: 'Digital credit products',
         year: '2025',
-        status: 'Apr 2025 – Present',
+        status: 'Apr 2025 – Nov 2026',
         url: 'https://peerpaynetwork.com',
-        roles: [{ role: 'UI/UX Product Designer', period: 'Apr 2025 – Present' }],
+        roles: [{ role: 'UI/UX Product Designer', period: 'Apr 2025 – Nov 2026' }],
       },
     ],
   },
@@ -309,11 +283,11 @@ export const experience: ExperienceGroup[] = [
   {
     company: 'JobBox AI',
     url: 'https://getjobbox.com',
-    detail: 'AI-native recruitment platform',
+    detail: 'AI-powered recruitment platform',
     summary:
-      'I collaborate with the engineering team to build responsive frontend experiences for JobBox, an AI-native recruitment platform. I develop landing pages and product interfaces in Vue.js, JavaScript, and Tailwind CSS; build reusable UI components; and contribute to a consistent design system. I work with product designers and backend engineers on recruiter and candidate-facing experiences, including dashboards and recruitment workflows.',
+      'I developed responsive product interfaces and landing pages for JobBox, an AI-powered recruitment platform, using Vue.js, JavaScript, and Tailwind CSS. I built recruiter and candidate dashboards, recruitment workflows, and the frontend of Veenna, JobBox’s AI-workers workspace product, and integrated REST APIs to manage application data.',
     roles: [
-      { role: 'Frontend Engineer', period: 'Mar 2026 – Present' },
+      { role: 'Frontend Engineer', period: 'Mar 2026 – Oct 2026' },
     ],
   },
   {
@@ -321,9 +295,9 @@ export const experience: ExperienceGroup[] = [
     url: 'https://peerpaynetwork.com',
     detail: 'Digital credit products',
     summary:
-      'I design responsive web and mobile experiences for digital credit products. I create user flows, wireframes, prototypes, and high-fidelity interfaces in Figma; collaborate with developers and product managers to improve onboarding and usability; and maintain consistent design patterns across multiple fintech products.',
+      'I designed web and mobile fintech experiences in Figma, including credit and blockchain dashboards, mobile app interfaces, and product landing pages. I created user flows, wireframes, and interactive prototypes, maintained reusable design system components, and worked with product managers and engineers through handoff and QA.',
     roles: [
-      { role: 'UI/UX Product Designer', period: 'Apr 2025 – Present' },
+      { role: 'UI/UX Product Designer', period: 'Apr 2025 – Nov 2026' },
     ],
   },
   {
